@@ -1,0 +1,139 @@
+/* src/styles/orders.css */
+
+.orders-container {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+}
+
+.company-name {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #007bff; /* This is the blue color for the company name */
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.invoice-title {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.order-bill-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.bill-header-details {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.order-info, .customer-info {
+    flex: 1;
+}
+
+.customer-info {
+    text-align: right;
+}
+
+.bill-header-details h4 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.bill-header-details p {
+    margin: 3px 0;
+}
+
+.bill-divider {
+    border: 0;
+    height: 1px;
+    background-color: #eee;
+    margin: 20px 0;
+}
+
+.bill-items-table {
+    width: 100%;
+}
+
+.bill-items-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.bill-items-table th, .bill-items-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.bill-items-table th {
+    background-color: #f8f8f8;
+    font-weight: bold;
+    color: #333;
+}
+
+.item-details-cell {
+    display: flex;
+    align-items: center;
+}
+
+.item-image-thumbnail {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 10px;
+}
+
+.bill-total-section {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.bill-total-section p {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.total-amount {
+    margin-left: 20px;
+    color: #007bff;
+    font-size: 1.5rem;
+}
+
+/* New CSS to center the button */
+.center-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.download-invoice-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.download-invoice-btn:hover {
+    background-color: #0056b3;
+}
