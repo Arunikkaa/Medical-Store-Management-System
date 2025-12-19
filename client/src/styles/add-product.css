@@ -1,10 +1,13 @@
 /* src/styles/add-product.css */
 
-.add-product-container {
+/* --- Container and Layout --- */
+
+/* Target the form itself to center and constrain its size */
+.add-product-form {
     max-width: 600px;
-    margin: 40px auto;
+    margin: 40px auto; /* Center the form horizontally with margin */
     padding: 30px;
-    background-color: #f8f9fa; /* A very light gray background */
+    background-color: #ffffff; /* Clean white background for the form area */
     border-radius: 12px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
     animation: fadeIn 0.5s ease-in-out;
@@ -15,33 +18,45 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-.add-product-title {
+/* Style for the main title, assuming it's inside the admin-container */
+.admin-container .section-title {
     font-size: 28px;
     font-weight: 700;
-    color: #343a40; /* Darker text for better contrast */
+    color: #343a40;
     text-align: center;
     margin-bottom: 25px;
-    border-bottom: 3px solid #007bff; /* A striking underline for the title */
-    padding-bottom: 10px;
 }
 
 .form-group {
     margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
 }
 
+/* --- Input Field Styling --- */
+
+/* HIDE THE LABEL: Crucial change to match the screenshot's style */
 .form-group label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: #495057; /* Slightly muted label color */
+    /* Visually hide the label but keep it for accessibility (screen readers) */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 .form-group input {
     width: 100%;
-    padding: 12px;
+    /* Increased padding and height for a better UI feel */
+    padding: 12px 15px;
     font-size: 16px;
+    height: 50px; 
     border: 1px solid #ced4da;
-    border-radius: 8px;
+    border-radius: 8px; /* Rounded corners */
     transition: all 0.3s ease-in-out;
     background-color: #fff;
 }
@@ -52,7 +67,11 @@
     outline: none;
 }
 
-.add-product-form-button {
+
+/* --- Button Styling --- */
+
+/* Target the button using the classes from your React component */
+.action-button.add-product-button {
     width: 100%;
     padding: 15px;
     font-size: 18px;
@@ -62,16 +81,24 @@
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, opacity 0.3s;
     letter-spacing: 1px;
+    margin-top: 10px;
 }
 
-.add-product-form-button:hover {
+.action-button.add-product-button:hover:not(:disabled) {
     background-color: #0056b3;
 }
 
+.action-button.add-product-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* --- Error Message Styling --- */
+
 .error-message {
-    color: #dc3545; /* Bootstrap's danger color */
+    color: #dc3545;
     background-color: #f8d7da;
     border: 1px solid #f5c6cb;
     padding: 15px;
@@ -81,19 +108,10 @@
     font-weight: 500;
 }
 
-/* Optional: Additional styles for form layout */
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-@media (max-width: 600px) {
-    .add-product-container {
+/* --- Responsiveness --- */
+@media (max-width: 650px) {
+    .add-product-form {
         margin: 20px;
         padding: 20px;
-    }
-    .form-grid {
-        grid-template-columns: 1fr;
     }
 }

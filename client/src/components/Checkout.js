@@ -1,7 +1,7 @@
 // src/components/Checkout.js
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import '../styles/cart.css';
+import '../styles/checkout.css';
 import ImageModal from './ImageModal';
 
 const Checkout = () => {
@@ -245,7 +245,7 @@ const Checkout = () => {
                     <p className="total-amount">₹{calculateTotal()}</p>
                     <button
                         onClick={handleConfirmOrder}
-                        className="action-btn confirm-btn"
+                        className="proceed-btn"
                         disabled={isProcessing || cartItems.length === 0}
                     >
                         {isProcessing ? 'Processing...' : 'Confirm Order'}

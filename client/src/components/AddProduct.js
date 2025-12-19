@@ -112,7 +112,6 @@
 // export default AddProduct;
 
 
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/admin.css';
@@ -125,7 +124,7 @@ const AddProduct = () => {
         stock: '',
         category: '',
         image: '',
-        expiryDate: '' // Add expiryDate to the state
+        expiryDate: '' 
     });
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
@@ -151,10 +150,10 @@ const AddProduct = () => {
             ...formData,
             price: parseFloat(formData.price),
             stock: parseInt(formData.stock, 10),
-            // Pass the expiryDate from the form state
             expiryDate: formData.expiryDate ? new Date(formData.expiryDate) : null
         };
         
+        // Simplified validation to check for non-empty string fields and valid numbers
         if (!productData.name || isNaN(productData.price) || isNaN(productData.stock) || !productData.category || !productData.image) {
             setError('Please fill out all fields with valid data.');
             setLoading(false);
@@ -193,35 +192,89 @@ const AddProduct = () => {
 
     return (
         <div className="admin-container">
+            {/* The section title is outside the form, giving it the center alignment you see */}
             <h2 className="section-title">Add New Product</h2>
+            
+            {/* The form container */}
             <form className="add-product-form" onSubmit={handleSubmit}>
                 <div className="form-group">
                     <label htmlFor="name">Product Name</label>
-                    <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required />
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        value={formData.name} 
+                        onChange={handleChange} 
+                        placeholder="Product Name" // <-- ADDED PLACEHOLDER
+                        required 
+                    />
                 </div>
                 <div className="form-group">
                     <label htmlFor="price">Price (₹)</label>
-                    <input type="number" id="price" name="price" value={formData.price} onChange={handleChange} required />
+                    <input 
+                        type="number" 
+                        id="price" 
+                        name="price" 
+                        value={formData.price} 
+                        onChange={handleChange} 
+                        placeholder="Price (₹)" // <-- ADDED PLACEHOLDER
+                        required 
+                    />
                 </div>
                 <div className="form-group">
                     <label htmlFor="stock">Stock</label>
-                    <input type="number" id="stock" name="stock" value={formData.stock} onChange={handleChange} required />
+                    <input 
+                        type="number" 
+                        id="stock" 
+                        name="stock" 
+                        value={formData.stock} 
+                        onChange={handleChange} 
+                        placeholder="Stock" // <-- ADDED PLACEHOLDER
+                        required 
+                    />
                 </div>
                 <div className="form-group">
                     <label htmlFor="category">Category</label>
-                    <input type="text" id="category" name="category" value={formData.category} onChange={handleChange} required />
+                    <input 
+                        type="text" 
+                        id="category" 
+                        name="category" 
+                        value={formData.category} 
+                        onChange={handleChange} 
+                        placeholder="Category" // <-- ADDED PLACEHOLDER
+                        required 
+                    />
                 </div>
                 <div className="form-group">
                     <label htmlFor="image">Image URL</label>
-                    <input type="text" id="image" name="image" value={formData.image} onChange={handleChange} required />
+                    <input 
+                        type="text" 
+                        id="image" 
+                        name="image" 
+                        value={formData.image} 
+                        onChange={handleChange} 
+                        placeholder="Image URL" // <-- ADDED PLACEHOLDER
+                        required 
+                    />
                 </div>
-                {/* Input for expiry date */}
                 <div className="form-group">
                     <label htmlFor="expiryDate">Expiry Date</label>
-                    <input type="date" id="expiryDate" name="expiryDate" value={formData.expiryDate} onChange={handleChange} />
+                    <input 
+                        type="date" 
+                        id="expiryDate" 
+                        name="expiryDate" 
+                        value={formData.expiryDate} 
+                        onChange={handleChange} 
+                        // Note: Browsers usually handle the placeholder for type="date"
+                    />
                 </div>
                 {error && <p className="error-message">{error}</p>}
-                <button type="submit" className="action-button add-product-button" disabled={loading}>
+                
+                <button 
+                    type="submit" 
+                    className="action-button add-product-button" 
+                    disabled={loading}
+                >
                     {loading ? 'Adding...' : 'Add Product'}
                 </button>
             </form>

@@ -1,0 +1,236 @@
+/* ==================================
+    Checkout Page General Layout
+    ================================== */
+
+.page-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 40px;
+    font-family: 'Poppins', sans-serif;
+    color: #2f3e46;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #1b4332;
+    position: relative;
+    border-left: 5px solid #28a745; /* Stronger accent line */
+    padding-left: 15px;
+}
+
+/* ==================================
+    Left Section: Items & Form
+    ================================== */
+.cart-items-section {
+    flex: 2;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); /* A more pronounced, elegant shadow */
+}
+
+/* --- Item Card --- */
+.item-card {
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #dce7e6;
+    transition: all 0.2s ease;
+}
+
+.item-card:last-child {
+    border-bottom: none;
+}
+
+.item-image {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-right: 25px;
+    border-radius: 12px;
+    background: #f9f9f9;
+    padding: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.item-image:hover {
+    transform: scale(1.05);
+}
+
+.item-details {
+    flex-grow: 1;
+}
+
+.item-name {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #2f3e46;
+}
+
+.item-price {
+    font-size: 15px;
+    color: #28a745;
+    font-weight: 600;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dce7e6;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.quantity-btn {
+    background-color: #f0f2f5;
+    color: #555;
+    border: none;
+    padding: 6px 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.quantity-btn:hover {
+    background-color: #e6e9ee;
+}
+
+.quantity-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.item-quantity {
+    padding: 6px 12px;
+    font-size: 15px;
+    font-weight: 500;
+    background-color: #fff;
+    border-left: 1px solid #dce7e6;
+    border-right: 1px solid #dce7e6;
+    text-align: center;
+}
+
+/* ==================================
+    Delivery Details Form
+    ================================== */
+.delivery-details-form {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.delivery-details-form h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #1b4332;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce7e6;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #333;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #28a745;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* ==================================
+    Right Section: Order Summary
+    ================================== */
+.cart-summary {
+    flex: 1;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+.cart-total-heading {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.total-amount {
+    font-size: 32px; /* Larger font size for total */
+    font-weight: 700;
+    color: #28a745;
+    margin-bottom: 25px;
+}
+
+.proceed-btn {
+    width: 100%;
+    background-color: #007bff; /* Consistent blue color */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 24px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.proceed-btn:hover {
+    background-color: #0056b3;
+}
+
+.proceed-btn:disabled {
+    background-color: #99a9b5;
+    cursor: not-allowed;
+}
+
+/* ==================================
+    Responsive Design
+    ================================== */
+@media (max-width: 768px) {
+    .page-container {
+        flex-direction: column;
+        padding: 0 15px;
+        gap: 20px;
+    }
+    .cart-summary {
+        position: static;
+    }
+}

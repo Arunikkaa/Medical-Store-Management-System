@@ -1,58 +1,205 @@
+/* General Navbar */
 .navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background-color: #009688;
-  padding: 12px 30px;
-  color: white;
   position: sticky;
   top: 0;
   z-index: 1000;
-  flex-wrap: wrap;
-}
-
-.logo {
-  font-size: 22px;
-  font-weight: bold;
-  color: white;
-  text-decoration: none;
-}
-
-.search-form {
+  width: 100%;
   display: flex;
-  gap: 10px;
-  flex-grow: 1;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Logo */
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1a73e8; /* Healthcare blue */
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.logo:hover {
+  color: #0b5ed7;
+}
+
+/* Search Form */
+.search-form {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin: 0 40px;
+  max-width: 500px;
 }
 
 .search-form input {
-  width: 300px;
-  padding: 8px;
-  border-radius: 5px;
-  border: none;
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 25px 0 0 25px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+}
+.search-form input:focus {
+  border-color: #1a73e8;
+  box-shadow: 0 0 6px rgba(26, 115, 232, 0.3);
 }
 
 .search-form button {
-  background: white;
-  color: #009688;
+  padding: 10px 20px;
   border: none;
-  padding: 8px 16px;
-  border-radius: 5px;
+  background: #1a73e8;
+  color: #fff;
+  border-radius: 0 25px 25px 0;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+.search-form button:hover {
+  background: #0b5ed7;
 }
 
+/* Navigation Links */
 .nav-links {
   display: flex;
-  gap: 20px;
+  align-items: center;
+  gap: 22px;
 }
 
 .nav-links a,
 .nav-links button {
-  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+  transition: all 0.3s;
   background: none;
   border: none;
-  font-weight: bold;
   cursor: pointer;
+}
+.nav-links a:hover,
+.nav-links button:hover {
+  color: #1a73e8;
+  transform: translateY(-1px);
+}
+
+/* Cart */
+.cart-icon-wrapper {
+  position: relative;
+}
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #e63946;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+  animation: pop 0.3s ease;
+}
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  100% { transform: scale(1); }
+}
+.cart-text {
+  margin-left: 4px;
+}
+
+/* Logout button */
+.logout-btn {
+  background: #e63946 !important;
+  color: #fff !important;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.logout-btn:hover {
+  background: #c1121f !important;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .search-form {
+    margin: 0 20px;
+  }
+}
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 10px 20px;
+  }
+  .search-form {
+    order: 3;
+    flex: 1;
+    margin: 10px 0;
+  }
+  .nav-links {
+    order: 2;
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 6px;
+  }
+}
+/* Container for the dropdown */
+.nav-dropdown-container {
+  position: relative; /* Important for positioning the dropdown menu */
+  display: flex;
+  align-items: center;
+  /* Add some padding to the link so hover area is larger */
+  padding: 0 15px; 
+  height: 100%; /* Match navbar height */
+}
+
+/* Base style for the Products link */
+.nav-link-products {
   text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+}
+
+/* Dropdown Menu Styling */
+.dropdown-menu {
+  position: absolute;
+  top: 100%; /* Position it right below the 'Products' link */
+  left: 0;
+  z-index: 1000; /* Ensure it appears above other elements */
+  background-color: #ffffff; /* White background */
+  min-width: 180px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+  border-top: none; /* Blends nicely with the nav bar */
+  padding: 10px 0;
+  border-radius: 0 0 5px 5px; /* Rounded corners at the bottom */
+}
+
+/* Individual dropdown item links */
+.dropdown-item {
+  display: block;
+  padding: 10px 15px;
+  text-decoration: none;
+  color: #333;
+  white-space: nowrap; /* Prevents text wrap */
+  transition: background-color 0.2s ease;
+}
+
+/* Hover effect for dropdown items */
+.dropdown-item:hover {
+  background-color: #f4f4f4; /* Light grey hover background */
+  color: var(--primary-color, #007bff); /* Assuming a blue primary color */
+}
+
+/* Adjusting the main nav links container to make room for the dropdown */
+/* Ensure your .nav-links is using display: flex; and align-items: center; */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Add some space between items */
 }
